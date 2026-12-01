@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>صالون أبو نومة - الحلقة 12</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lalezar"; src: url("fonts/Lalezar-400-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFC, U+200C-200F, U+2026; }
+      @font-face { font-family: "Lalezar"; src: url("fonts/Lalezar-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+      @font-face { font-family: "Ruq"; src: url("fonts/ArefRuqaa-700-arabic.woff2") format("woff2"); font-weight: 700; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFC, U+200C-200F, U+2026; }
+      @font-face { font-family: "Ruq"; src: url("fonts/ArefRuqaa-700-latin.woff2") format("woff2"); font-weight: 700; unicode-range: U+0000-00FF; }
+      body { margin: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .full { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .wrap { position: absolute; inset: 0; overflow: hidden; }
+      .wrap > img, .fzi { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; display: block; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      .quad { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      .qline { position: absolute; left: 0; display: block; text-align: center; font-family: "Ruq", serif; font-weight: 700; color: rgba(246,246,240,0.9); filter: url(#chalk); line-height: 1.2; }
+      .paint { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; filter: url(#paint); }
+      .paint span { display: block; font-family: "Lalezar", sans-serif; line-height: 1.05; text-align: center; }
+      .ch { position: absolute; left: 150px; width: 780px; display: block; text-align: center; font-family: "Ruq", serif; font-weight: 700;
+             color: rgba(246,246,240,0.9); filter: url(#chalk); line-height: 1.2; }
+      .y { color: rgba(255,214,120,0.92) !important; }
+      .uline { position: absolute; display: block; height: 10px; border-radius: 6px; background: rgba(255,214,120,0.85); filter: url(#chalk); }
+      .r { color: rgba(255,118,96,0.97) !important; }
+      #srC, #srF { opacity: 0.9; filter: url(#paint) blur(0.5px) !important; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <filter id="chalk" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n2"/>
+        <feColorMatrix in="n2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.7" result="mask"/>
+        <feComposite in="d" in2="mask" operator="in" result="t"/>
+        <feGaussianBlur in="t" stdDeviation="0.5"/>
+      </filter>
+      <filter id="paint" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.6" numOctaves="3" seed="11" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.45" result="m"/>
+        <feComposite in="SourceGraphic" in2="m" operator="in" result="p"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="5" result="n"/>
+        <feDisplacementMap in="p" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="44.6">
+      <video id="base" class="full" src="media/base.mp4" muted playsinline data-start="0" data-duration="24" data-track-index="0"></video>
+      <audio id="mix" src="media/mix.wav" data-start="0" data-duration="44.6" data-track-index="40" data-volume="1"></audio>
+      <div id="LA" class="layer clip" data-start="0" data-duration="8" data-track-index="2"><div id="sga" class="paint" style="left:728px; top:268px; width:318px; height:130px;"><span style="font-size:60px; color:#2a1203;">صالون</span><span style="font-size:54px; color:#2a1203;">أبو نومة</span></div><div id="cqA" class="quad" style="width:250px; height:525px; transform:matrix(0.96800,-0.18400,0.19048,0.97524,76.00,1272.00);"><span id="a0A" class="qline " style="top:30px; width:250px; font-size:50px;">اليوم:</span><span id="a1A" class="qline y" style="top:100px; width:250px; font-size:70px;">صاحي!</span><span id="a2A" class="qline " style="top:230px; width:250px; font-size:50px;">نظّف</span><span id="a3A" class="qline " style="top:310px; width:250px; font-size:50px;">حسب</span><span id="a4A" class="qline r" style="top:390px; width:250px; font-size:54px;">لا دين!</span></div></div>
+      <div id="LB" class="layer clip" data-start="8" data-duration="8" data-track-index="2"><div id="sgb" class="paint" style="left:728px; top:268px; width:318px; height:130px;"><span style="font-size:60px; color:#33200f;">صالون</span><span style="font-size:54px; color:#33200f;">أبو نومة</span></div><div id="cqB" class="quad" style="width:250px; height:525px; transform:matrix(0.96800,-0.18400,0.19048,0.97524,76.00,1272.00);"><span id="a0B" class="qline " style="top:30px; width:250px; font-size:50px;">اليوم:</span><span id="a1B" class="qline y" style="top:100px; width:250px; font-size:70px;">صاحي!</span><span id="a2B" class="qline " style="top:230px; width:250px; font-size:50px;">نظّف</span><span id="a3B" class="qline " style="top:310px; width:250px; font-size:50px;">حسب</span><span id="a4B" class="qline r" style="top:390px; width:250px; font-size:54px;">لا دين!</span></div></div>
+      <div id="LC" class="layer clip" data-start="16" data-duration="8" data-track-index="2"><div id="sgc" class="paint" style="left:728px; top:268px; width:318px; height:130px;"><span style="font-size:60px; color:#2a1203;">صالون</span><span style="font-size:54px; color:#2a1203;">أبو نومة</span></div><div id="srC" class="paint" style="left:0; top:0; width:190px; height:46px; transform-origin:0 0; transform:matrix(1.00000,-0.05789,0.02174,1.00000,862.00,584.00);"><span style="font-size:40px; color:#3a1d08;">سريع</span></div><div id="cqC" class="quad" style="width:250px; height:525px; transform:matrix(0.97600,-0.22400,0.16762,0.98095,78.00,1280.00);"><span id="m0C" class="qline " style="top:20px; width:250px; font-size:46px;">الطابور:</span><span id="m1C" class="qline " style="top:85px; width:250px; font-size:40px;">عند أبو نومة!</span><span id="m2C" class="qline " style="top:175px; width:250px; font-size:50px;">وسريع؟</span><span id="m3C" class="qline r" style="top:245px; width:250px; font-size:84px;">يغار!</span><span id="m4C" class="qline y" style="top:375px; width:250px; font-size:44px;">الطابور رجع!</span></div></div>
+      <div id="fzw" class="wrap clip" data-start="24" data-duration="2.0" data-track-index="1">
+        <div id="fz" style="position:absolute; inset:0;">
+          <img class="fzi" src="media/freezeC.png" alt="" />
+          <div class="layer"><div id="sgf" class="paint" style="left:728px; top:268px; width:318px; height:130px;"><span style="font-size:60px; color:#2a1203;">صالون</span><span style="font-size:54px; color:#2a1203;">أبو نومة</span></div><div id="srF" class="paint" style="left:0; top:0; width:190px; height:46px; transform-origin:0 0; transform:matrix(1.00000,-0.05789,0.02174,1.00000,862.00,584.00);"><span style="font-size:40px; color:#3a1d08;">سريع</span></div><div id="cqF" class="quad" style="width:250px; height:525px; transform:matrix(0.97600,-0.22400,0.16762,0.98095,78.00,1280.00);"><span id="m0F" class="qline " style="top:20px; width:250px; font-size:46px;">الطابور:</span><span id="m1F" class="qline " style="top:85px; width:250px; font-size:40px;">عند أبو نومة!</span><span id="m2F" class="qline " style="top:175px; width:250px; font-size:50px;">وسريع؟</span><span id="m3F" class="qline r" style="top:245px; width:250px; font-size:84px;">يغار!</span><span id="m4F" class="qline y" style="top:375px; width:250px; font-size:44px;">الطابور رجع!</span></div></div>
+        </div>
+      </div>
+      <div id="cb2" class="wrap clip" data-start="26.0" data-duration="18.6" data-track-index="1"><img src="media/chalkboard.jpg" alt="" />
+        <span id="l0" class="ch " style="top:360px; font-size:84px;">يا تاجر…</span>
+        <span id="l1" class="ch " style="top:500px; font-size:100px;">الغلط مو عيب…</span>
+        <span id="l2" class="ch r" style="top:660px; font-size:86px;">العيب إنك تكمّل فيه!</span>
+        <span id="l3" class="ch " style="top:860px; font-size:88px;">والصحوة تجي متأخرة…</span>
+        <span id="l4" class="ch y" style="top:1010px; font-size:140px;">بس تجي!</span>
+        <span id="t1" class="ch " style="top:480px; font-size:96px;">شكراً لمتابعتكم…</span>
+        <span id="t2" class="ch y" style="top:640px; font-size:110px;">صالون أبو نومة</span>
+        <span id="t3" class="ch " style="top:840px; font-size:100px;">تابعونا…</span>
+        <span id="t4" class="ch y" style="top:990px; font-size:120px;">والجاي أحلى!</span>
+        <span id="u1" class="uline" style="left:330px; top:1185px; width:420px;"></span>
+      </div>
+
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#a0A", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power1.inOut" }, 0.95);
+      tl.fromTo("#a1A", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.6, ease: "power1.inOut" }, 1.7);
+      tl.fromTo("#a2A", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power1.inOut" }, 3.1);
+      tl.fromTo("#a3A", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power1.inOut" }, 4.45);
+      tl.fromTo("#a4A", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.6, ease: "power1.inOut" }, 6.9);
+      tl.fromTo("#m0C", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power1.inOut" }, 17.5);
+      tl.fromTo("#m1C", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.8, ease: "power1.inOut" }, 18.5);
+      tl.fromTo("#m2C", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power1.inOut" }, 19.75);
+      tl.fromTo("#m3C", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power1.inOut" }, 22.1);
+      tl.fromTo("#m4F", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.9, ease: "power1.inOut" }, 24.15);
+      tl.set("#m4C", { opacity: 0 }, 16);
+      tl.fromTo("#fz", { scale: 1, transformOrigin: "24% 72%" }, { scale: 1.3, duration: 2.0, ease: "power2.out" }, 24);
+      tl.fromTo("#l0", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.6, ease: "power1.inOut" }, 26.65);
+      tl.fromTo("#l1", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.0, ease: "power1.inOut" }, 27.8);
+      tl.fromTo("#l2", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.5, ease: "power1.inOut" }, 29.3);
+      tl.fromTo("#l3", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.3, ease: "power1.inOut" }, 31.45);
+      tl.fromTo("#l4", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.6, ease: "power1.inOut" }, 33.25);
+      tl.fromTo("#t1", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.2, ease: "power1.inOut" }, 35.95);
+      tl.fromTo("#t2", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.9, ease: "power1.inOut" }, 37.3);
+      tl.fromTo("#t3", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.6, ease: "power1.inOut" }, 38.8);
+      tl.fromTo("#t4", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.9, ease: "power1.inOut" }, 39.8);
+      tl.fromTo("#u1", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.4, ease: "power1.out" }, 33.95);
+      tl.to(["#l0","#l1","#l2","#l3","#l4","#u1"], { opacity: 0, filter: "blur(6px)", duration: 0.45, ease: "power1.in" }, 35.2);
+      tl.fromTo("#cb2 > img", { scale: 1 }, { scale: 1.03, duration: 18.6, ease: "none" }, 26.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
