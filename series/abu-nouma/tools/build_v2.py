@@ -537,6 +537,119 @@ def ep10():
     print('ep10 ok', hf)
 
 
+def paint_quad(pid, quad, lines, W, H, color='#8a1c10'):
+    """Painted lettering on a skewed panel (a billboard seen at an angle). quad = TL, TR, BL in frame px;
+    lines = [(text, size_px), ...] stacked and centred inside a W x H box that the matrix maps onto the panel."""
+    from gen_scene import quad_matrix
+    m = quad_matrix(quad[0], quad[1], quad[2], W, H)
+    spans = ''.join(f'<span style="font-size:{s}px; color:{color};">{t}</span>' for t, s in lines)
+    return (f'<div id="{pid}" class="paint" style="left:0; top:0; width:{W}px; height:{H}px; '
+            f'transform-origin:0 0; transform:{m};">{spans}</div>')
+
+
+def ep11():
+    """«اللوحة الكبيرة»: shots A/B/C are true-speed 8 s Kling clips (no retiming), freeze 24-26, chalk close-up 26-44.6.
+    Board quads and billboard panels measured on the base frames (1080x1920)."""
+    hf = O + '/abu-nouma-ep11/hf'
+    SB = (728, 268, 1046, 398)
+    qA = [(74, 1266), (318, 1223), (420, 1668), (178, 1781)]
+    qC = json.loads(os.environ.get('EP11_QC', 'null')) or qA
+    bbA = [(822, 555), (1036, 522), (822, 662)]
+    bbB = [(836, 534), (1034, 511), (836, 601)]
+    bbC = json.loads(os.environ.get('EP11_BBC', 'null')) or [(838, 550), (1030, 525), (840, 640)]
+    BB = [('صالون أبو نومة', 22), ('أحسن خدمة', 46), ('في الغرب!', 42)]
+
+    def bb(pid, quad):
+        return paint_quad(pid, quad, BB, 220, 112)
+
+    def ad(sfx):
+        return [dict(id='a0' + sfx, text='الإعلان:', top=80, size=56), dict(id='a1' + sfx, text='كل الفلوس!', top=175, size=54, cls='r')]
+
+    def math(sfx):
+        return [dict(id='m0' + sfx, text='الإعلان جاب:', top=15, size=42), dict(id='m1' + sfx, text='50 زبون', top=78, size=54),
+                dict(id='m2' + sfx, text='رجعوا؟', top=170, size=44), dict(id='m3' + sfx, text='ولا واحد!', top=235, size=58, cls='r'),
+                dict(id='m4' + sfx, text='وكل واحد', top=350, size=42, cls='y'), dict(id='m5' + sfx, text='قال لعشرة!', top=410, size=50, cls='y')]
+    js = []
+    body = f"""      <video id="base" class="full" src="media/base.mp4" muted playsinline data-start="0" data-duration="24" data-track-index="0"></video>
+      <audio id="mix" src="media/mix.wav" data-start="0" data-duration="44.6" data-track-index="40" data-volume="1"></audio>
+      <div id="LA" class="layer clip" data-start="0" data-duration="8" data-track-index="2">{sign_html('sga', SB)}{bb('bba', bbA)}{quad_html('cqA', qA, ad('A'), W=250, H=525)}</div>
+      <div id="LB" class="layer clip" data-start="8" data-duration="8" data-track-index="2">{sign_html('sgb', SB, color='#33200f')}{bb('bbb', bbB)}{quad_html('cqB', qA, ad('B'), W=250, H=525)}</div>
+      <div id="LC" class="layer clip" data-start="16" data-duration="8" data-track-index="2">{sign_html('sgc', SB)}{bb('bbc', bbC)}{quad_html('cqC', qC, math('C'), W=250, H=525)}</div>
+      <div id="fzw" class="wrap clip" data-start="24" data-duration="2.0" data-track-index="1">
+        <div id="fz" style="position:absolute; inset:0;">
+          <img class="fzi" src="media/freezeC.png" alt="" />
+          <div class="layer">{sign_html('sgf', SB)}{bb('bbf', bbC)}{quad_html('cqF', qC, math('F'), W=250, H=525)}</div>
+        </div>
+      </div>
+"""
+    for i, t, d in [('a0A', 3.3, 0.5), ('a1A', 4.0, 0.8), ('m0C', 17.0, 0.7), ('m1C', 18.15, 0.6), ('m2C', 19.4, 0.5),
+                    ('m3C', 20.4, 0.6), ('m4C', 21.45, 0.5), ('m5C', 22.5, 0.7)]:
+        write_line(js, '#' + i, t, d)
+    js.append('      tl.fromTo("#fz", { scale: 1, transformOrigin: "24% 72%" }, { scale: 1.3, duration: 2.0, ease: "power2.out" }, 24);')
+    lesson = [('l0', 'يا تاجر…', 330, 84, '', 26.6, 0.6), ('l1', 'الإعلان يكبّر اللي عندك', 450, 76, '', 27.7, 1.5),
+              ('l2', 'إن كان حلو…', 580, 84, '', 29.76, 0.8), ('l3', 'أو تعبان!', 690, 96, 'r', 30.88, 0.6),
+              ('l4', 'التسويق ما يصلّح', 860, 92, '', 32.04, 1.0), ('l5', 'منتج سيئ', 980, 100, '', 33.2, 0.6),
+              ('l6', 'سوّق…', 1150, 110, 'y', 34.38, 0.5), ('l7', 'بعد ما تصلّح!', 1280, 104, 'y', 35.16, 0.9)]
+    teaser = [('t1', 'الحلقة الجاية…', 520, 96, '', 37.95, 0.9), ('t2', 'والأخيرة!', 680, 100, '', 39.1, 0.8),
+              ('t3', 'أبو نومة…', 850, 110, '', 40.3, 0.7), ('t4', 'يصحى!', 1010, 150, 'y', 41.35, 0.6)]
+    h, j = chalk_closeup('cb2', 26.0, 18.6, lesson, teaser, 37.3, underline=('u1', 290, 1108, 500, 33.9))
+    body += h + '\n'; js += j
+    css = '      .r { color: rgba(255,118,96,0.97) !important; }\n      #bba, #bbb, #bbc, #bbf { opacity: 0.92; filter: url(#paint) blur(0.4px) !important; }'
+    finish(hf, 'صالون أبو نومة - الحلقة 11', 44.6, body, js, extra_css=css)
+    print('ep11 ok', hf)
+
+
+def ep12():
+    """«أبو نومة يصحى» (finale): true-speed 8 s shots, freeze 24-26, chalk close-up with the last lesson, then a thank-you
+    in place of the teaser. Shot C shows Sari's shop across the street; its sign is painted «سريع»."""
+    hf = O + '/abu-nouma-ep12/hf'
+    SB = (728, 268, 1046, 398)
+    qA = [(76, 1272), (318, 1226), (428, 1656), (176, 1784)]
+    qC = [(78, 1280), (322, 1224), (434, 1662), (166, 1795)]
+    SR = [(862, 584), (1052, 573), (863, 630)]
+
+    def sari(pid):
+        return paint_quad(pid, SR, [('سريع', 40)], 190, 46, color='#3a1d08')
+
+    def todo(sfx):
+        return [dict(id='a0' + sfx, text='اليوم:', top=30, size=50), dict(id='a1' + sfx, text='صاحي!', top=100, size=70, cls='y'),
+                dict(id='a2' + sfx, text='نظّف', top=230, size=50), dict(id='a3' + sfx, text='حسب', top=310, size=50),
+                dict(id='a4' + sfx, text='لا دين!', top=390, size=54, cls='r')]
+
+    def math(sfx):
+        return [dict(id='m0' + sfx, text='الطابور:', top=20, size=46), dict(id='m1' + sfx, text='عند أبو نومة!', top=85, size=40),
+                dict(id='m2' + sfx, text='وسريع؟', top=175, size=50), dict(id='m3' + sfx, text='يغار!', top=245, size=84, cls='r'),
+                dict(id='m4' + sfx, text='الطابور رجع!', top=375, size=44, cls='y')]
+    js = []
+    body = f"""      <video id="base" class="full" src="media/base.mp4" muted playsinline data-start="0" data-duration="24" data-track-index="0"></video>
+      <audio id="mix" src="media/mix.wav" data-start="0" data-duration="44.6" data-track-index="40" data-volume="1"></audio>
+      <div id="LA" class="layer clip" data-start="0" data-duration="8" data-track-index="2">{sign_html('sga', SB)}{quad_html('cqA', qA, todo('A'), W=250, H=525)}</div>
+      <div id="LB" class="layer clip" data-start="8" data-duration="8" data-track-index="2">{sign_html('sgb', SB, color='#33200f')}{quad_html('cqB', qA, todo('B'), W=250, H=525)}</div>
+      <div id="LC" class="layer clip" data-start="16" data-duration="8" data-track-index="2">{sign_html('sgc', SB)}{sari('srC')}{quad_html('cqC', qC, math('C'), W=250, H=525)}</div>
+      <div id="fzw" class="wrap clip" data-start="24" data-duration="2.0" data-track-index="1">
+        <div id="fz" style="position:absolute; inset:0;">
+          <img class="fzi" src="media/freezeC.png" alt="" />
+          <div class="layer">{sign_html('sgf', SB)}{sari('srF')}{quad_html('cqF', qC, math('F'), W=250, H=525)}</div>
+        </div>
+      </div>
+"""
+    for i, t, d in [('a0A', 0.95, 0.5), ('a1A', 1.7, 0.6), ('a2A', 3.1, 0.5), ('a3A', 4.45, 0.5), ('a4A', 6.9, 0.6),
+                    ('m0C', 17.5, 0.5), ('m1C', 18.5, 0.8), ('m2C', 19.75, 0.5), ('m3C', 22.1, 0.5), ('m4F', 24.15, 0.9)]:
+        write_line(js, '#' + i, t, d)
+    js.append('      tl.set("#m4C", { opacity: 0 }, 16);')
+    js.append('      tl.fromTo("#fz", { scale: 1, transformOrigin: "24% 72%" }, { scale: 1.3, duration: 2.0, ease: "power2.out" }, 24);')
+    lesson = [('l0', 'يا تاجر…', 360, 84, '', 26.65, 0.6), ('l1', 'الغلط مو عيب…', 500, 100, '', 27.8, 1.0),
+              ('l2', 'العيب إنك تكمّل فيه!', 660, 86, 'r', 29.3, 1.5), ('l3', 'والصحوة تجي متأخرة…', 860, 88, '', 31.45, 1.3),
+              ('l4', 'بس تجي!', 1010, 140, 'y', 33.25, 0.6)]
+    thanks = [('t1', 'شكراً لمتابعتكم…', 480, 96, '', 35.95, 1.2), ('t2', 'صالون أبو نومة', 640, 110, 'y', 37.3, 0.9),
+              ('t3', 'تابعونا…', 840, 100, '', 38.8, 0.6), ('t4', 'والجاي أحلى!', 990, 120, 'y', 39.8, 0.9)]
+    h, j = chalk_closeup('cb2', 26.0, 18.6, lesson, thanks, 35.2, underline=('u1', 330, 1185, 420, 33.95))
+    body += h + '\n'; js += j
+    css = '      .r { color: rgba(255,118,96,0.97) !important; }\n      #srC, #srF { opacity: 0.9; filter: url(#paint) blur(0.5px) !important; }'
+    finish(hf, 'صالون أبو نومة - الحلقة 12', 44.6, body, js, extra_css=css)
+    print('ep12 ok', hf)
+
+
 if __name__ == '__main__':
     for name in sys.argv[1:]:
         globals()[name]()
